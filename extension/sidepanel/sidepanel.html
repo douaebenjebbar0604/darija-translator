@@ -20,9 +20,19 @@
 <body>
   <h3>Darija Translator</h3>
   <textarea id="input" placeholder="Select text on a page, right-click → Translate to Darija"></textarea>
-  <div><button id="translate">Translate</button></div>
+  <div>
+    <select id="lang" title="Language you speak">
+        <option value="en-US">English</option>
+        <option value="fr-FR">Français</option>
+        <option value="es-ES">Español</option>
+    </select>
+    <button id="mic">Speak</button>
+    <button id="translate">Translate</button>
+    <button id="speak">Read aloud</button>
+  </div>
   <div id="output"></div>
   <div id="status"></div>
+  <button id="allow-mic" style="font-size:12px">Allow microphone</button>
   <details>
     <summary>Settings</summary>
     <input id="url" placeholder="Endpoint URL">
