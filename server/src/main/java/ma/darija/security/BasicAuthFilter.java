@@ -10,13 +10,12 @@ import jakarta.ws.rs.ext.Provider;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Base64;
+import ma.darija.config.AppConfig;
 
 /** HTTP Basic authentication. Credentials come from API_USER / API_PASS env vars. */
 @Provider
 @Priority(Priorities.AUTHENTICATION)
 public class BasicAuthFilter implements ContainerRequestFilter {
-    private static final String USER = System.getenv().getOrDefault("API_USER", "admin");
-    private static final String PASS = System.getenv().getOrDefault("API_PASS", "changeme");
 
     @Override
     public void filter(ContainerRequestContext ctx) {
@@ -29,7 +28,7 @@ public class BasicAuthFilter implements ContainerRequestFilter {
                 String decoded = new String(
                         Base64.getDecoder().decode(header.substring(6)), StandardCharsets.UTF_8);
                 int i = decoded.indexOf(':');
-                if (i > 0 && same(decoded.substring(0, i), USER) && same(decoded.substring(i + 1), PASS)) {
+                if (i > 0 && same(decoded.substring(0, i), AppConfig.API_USER) && same(decoded.substring(i + 1), AppConfig.API_PASS)) {
                     return; // authenticated
                 }
             } catch (IllegalArgumentException ignored) {

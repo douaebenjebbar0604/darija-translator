@@ -1,8 +1,12 @@
+C:\MQL\darija-translator\server\src\main\java\ma\darija\config\AppConfig.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\dto\ErrorResponse.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\dto\TranslationRequest.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\dto\TranslationResponse.java
+C:\MQL\darija-translator\server\src\main\java\ma\darija\exception\ApiException.java
+C:\MQL\darija-translator\server\src\main\java\ma\darija\exception\ApiExceptionMapper.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\Main.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\resource\TranslatorResource.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\security\BasicAuthFilter.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\security\CorsFilter.java
-C:\MQL\darija-translator\server\src\main\java\ma\darija\service\GeminiClient.java
+C:\MQL\darija-translator\server\src\main\java\ma\darija\service\GeminiTranslationService.java
+C:\MQL\darija-translator\server\src\main\java\ma\darija\service\TranslationService.java

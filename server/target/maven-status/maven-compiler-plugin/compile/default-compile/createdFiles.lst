@@ -1,8 +1,13 @@
 ma\darija\resource\TranslatorResource.class
+ma\darija\config\AppConfig.class
 ma\darija\security\BasicAuthFilter.class
-ma\darija\service\GeminiClient.class
+ma\darija\Main.class
+ma\darija\service\TranslationService.class
+ma\darija\Main$1.class
+ma\darija\security\CorsFilter.class
+ma\darija\exception\ApiException.class
 ma\darija\dto\ErrorResponse.class
 ma\darija\dto\TranslationResponse.class
-ma\darija\Main.class
+ma\darija\service\GeminiTranslationService.class
+ma\darija\exception\ApiExceptionMapper.class
 ma\darija\dto\TranslationRequest.class
-ma\darija\security\CorsFilter.class
