@@ -1,6 +1,7 @@
-ma\darija\Main.class
 ma\darija\resource\TranslatorResource.class
+ma\darija\security\BasicAuthFilter.class
 ma\darija\service\GeminiClient.class
 ma\darija\dto\ErrorResponse.class
-ma\darija\dto\TranslationRequest.class
 ma\darija\dto\TranslationResponse.class
+ma\darija\Main.class
+ma\darija\dto\TranslationRequest.class
