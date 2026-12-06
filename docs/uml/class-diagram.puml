@@ -1,0 +1,94 @@
+@startuml
+!pragma layout smetana
+title Server - Class Diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "ma.darija" {
+  class Main {
+    +{static} main(args : String[]) : void
+  }
+}
+
+package "ma.darija.config" {
+  class AppConfig <<final>> {
+    +{static} PORT : String
+    +{static} GEMINI_API_KEY : String
+    +{static} GEMINI_MODEL : String
+    +{static} API_USER : String
+    +{static} API_PASS : String
+    +{static} MAX_TEXT_LENGTH : int
+  }
+}
+
+package "ma.darija.dto" {
+  class TranslationRequest <<record>> {
+    +text : String
+    +source : String
+  }
+  class TranslationResponse <<record>> {
+    +translation : String
+  }
+  class ErrorResponse <<record>> {
+    +error : String
+  }
+}
+
+package "ma.darija.resource" {
+  class TranslatorResource <<@Path("/api/translate")>> {
+    +translate(request : TranslationRequest) : TranslationResponse
+  }
+}
+
+package "ma.darija.service" {
+  interface TranslationService {
+    +translate(text : String, source : String) : String
+  }
+  class GeminiTranslationService {
+    -{static} SYSTEM_PROMPT : String
+    +translate(text : String, source : String) : String
+  }
+}
+
+package "ma.darija.exception" {
+  class ApiException {
+    -status : int
+    +getStatus() : int
+  }
+  class ApiExceptionMapper <<@Provider>> {
+    +toResponse(e : ApiException) : Response
+  }
+}
+
+package "ma.darija.security" {
+  class BasicAuthFilter <<@Provider>> {
+    +filter(ctx : ContainerRequestContext) : void
+  }
+  class CorsFilter <<@Provider>> {
+    +filter(req, res) : void
+  }
+}
+
+interface "ExceptionMapper<ApiException>" as ExceptionMapper
+interface ContainerRequestFilter
+interface ContainerResponseFilter
+class RuntimeException
+
+GeminiTranslationService ..|> TranslationService
+ApiException --|> RuntimeException
+ApiExceptionMapper ..|> ExceptionMapper
+BasicAuthFilter ..|> ContainerRequestFilter
+CorsFilter ..|> ContainerResponseFilter
+
+Main ..> GeminiTranslationService : binds (HK2)
+Main ..> TranslationService : binds
+TranslatorResource --> TranslationService : uses (injected)
+TranslatorResource ..> TranslationRequest : consumes
+TranslatorResource ..> TranslationResponse : produces
+TranslatorResource ..> ApiException : throws
+TranslatorResource ..> AppConfig
+GeminiTranslationService ..> AppConfig
+GeminiTranslationService ..> ApiException : throws
+BasicAuthFilter ..> AppConfig
+ApiExceptionMapper ..> ErrorResponse : builds
+@enduml

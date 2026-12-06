@@ -1,0 +1,29 @@
+@startuml
+title Use Cases
+skinparam shadowing false
+left to right direction
+
+actor User
+actor "Gemini API" as LLM <<system>>
+
+rectangle "Darija Translator" {
+  usecase "Translate text" as UC1
+  usecase "Translate selected text\n(right-click menu)" as UC2
+  usecase "Speak and translate\n(voice to voice)" as UC3
+  usecase "Read translation aloud" as UC4
+  usecase "Copy translation" as UC5
+  usecase "Authenticate\n(HTTP Basic)" as UC6
+  usecase "Configure server URL\nand credentials" as UC7
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC7
+UC2 ..> UC1 : <<include>>
+UC3 ..> UC1 : <<include>>
+UC1 ..> UC6 : <<include>>
+UC1 --> LLM
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+title Deployment Diagram
+skinparam shadowing false
+
+node "Developer PC (Windows)" as pc {
+  node "Chrome" as chrome {
+    artifact "Darija extension\n(Manifest V3)" as ext
+  }
+  node "Web browser" as browser {
+    artifact "PHP web page\n(localhost:8000)" as page
+  }
+  node "PHP 8.4 (php -S)" as php {
+    artifact "public/index.php\nsrc/TranslatorClient.php" as phpapp
+  }
+  node "Python 3" as py {
+    artifact "darija_client\n(CLI + Tkinter)" as pyapp
+  }
+  node "Docker or JVM 17" as jvm {
+    artifact "translator-service.jar\nJersey + Grizzly\nport 8080" as svc
+  }
+}
+
+node "Phone (same Wi-Fi)" as phone {
+  node "Expo Go" as expo {
+    artifact "React Native app" as rn
+  }
+}
+
+cloud "Google" as google {
+  node "Gemini API" as llm
+}
+
+ext --> svc : HTTP + Basic auth\nJSON
+page --> phpapp : HTTP form
+phpapp --> svc : HTTP + Basic auth\nJSON
+pyapp --> svc : HTTP + Basic auth\nJSON
+rn --> svc : HTTP over Wi-Fi\n(PC LAN IP:8080)
+svc --> llm : HTTPS\n(API key)
+@enduml
