@@ -5,3 +5,4 @@ ma\darija\dto\ErrorResponse.class
 ma\darija\dto\TranslationResponse.class
 ma\darija\Main.class
 ma\darija\dto\TranslationRequest.class
+ma\darija\security\CorsFilter.class

@@ -16,14 +16,26 @@ import ma.darija.service.GeminiClient;
 @Consumes(MediaType.APPLICATION_JSON)
 public class TranslatorResource {
 
+    private static final int MAX_LENGTH = 5000;
+
     @POST
     public Response translate(TranslationRequest request) {
+        if (request == null || request.text() == null || request.text().isBlank()) {
+            return error(Response.Status.BAD_REQUEST, "'text' is required");
+        }
+        if (request.text().length() > MAX_LENGTH) {
+            return error(Response.Status.REQUEST_ENTITY_TOO_LARGE,
+                    "Text too long (max " + MAX_LENGTH + " characters)");
+        }
         try {
             String translation = GeminiClient.translate(request.text(), request.source());
             return Response.ok(new TranslationResponse(translation)).build();
         } catch (Exception e) {
-            return Response.status(Response.Status.BAD_GATEWAY)
-                    .entity(new ErrorResponse(e.getMessage())).build();
+            return error(Response.Status.BAD_GATEWAY, e.getMessage());
         }
+    }
+
+    private static Response error(Response.Status status, String message) {
+        return Response.status(status).entity(new ErrorResponse(message)).build();
     }
 }

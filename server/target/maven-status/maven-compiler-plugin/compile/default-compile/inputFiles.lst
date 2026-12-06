@@ -4,4 +4,5 @@ C:\MQL\darija-translator\server\src\main\java\ma\darija\dto\TranslationResponse.
 C:\MQL\darija-translator\server\src\main\java\ma\darija\Main.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\resource\TranslatorResource.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\security\BasicAuthFilter.java
+C:\MQL\darija-translator\server\src\main\java\ma\darija\security\CorsFilter.java
 C:\MQL\darija-translator\server\src\main\java\ma\darija\service\GeminiClient.java
