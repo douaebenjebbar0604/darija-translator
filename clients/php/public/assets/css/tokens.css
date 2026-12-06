@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+
+  --paper: #F6F7F4;     /* limewash white */
+  --panel: #FFFFFF;
+  --wash: #E3EDF4;      /* Chefchaouen blue wash */
+  --ink: #142033;
+  --muted: #5B6678;
+  --line: #CBD5DF;
+  --cobalt: #2146B5;
+  --on-cobalt: #FFFFFF;
+  --saffron: #E0A100;
+  --danger: #B3261E;
+  --danger-bg: #FBE9E7;
+
+  --font-ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-ar: "Segoe UI", "Noto Naskh Arabic", "Sakkal Majalla", Tahoma, sans-serif;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0F1722;
+    --panel: #142033;
+    --wash: #16253A;
+    --ink: #E8EDF4;
+    --muted: #9AA7BA;
+    --line: #2A3A52;
+    --cobalt: #7C9CFF;
+    --on-cobalt: #0F1722;
+    --saffron: #F0B429;
+    --danger: #FF8A80;
+    --danger-bg: #3A1F24;
+  }
+}
