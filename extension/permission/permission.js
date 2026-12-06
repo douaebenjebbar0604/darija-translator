@@ -2,7 +2,7 @@ const msg = document.getElementById("msg");
 
 navigator.mediaDevices.getUserMedia({ audio: true })
   .then((stream) => {
-    stream.getTracks().forEach((t) => t.stop()); // we only needed the permission
+    stream.getTracks().forEach((t) => t.stop()); 
     msg.textContent = "✅ Microphone allowed. You can close this tab and use 🎤 Speak.";
   })
   .catch((e) => {

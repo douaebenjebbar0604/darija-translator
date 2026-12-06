@@ -39,7 +39,7 @@ export function listen(lang, onResult, onError) {
   recognition.onresult = (e) => onResult(e.results[0][0].transcript);
   recognition.onerror = (e) => onError(
     e.error === "not-allowed"
-      ? "Microphone access was blocked. Allow it for this extension (see README notes)."
+      ? "Microphone blocked. Click \"Allow microphone\" below and accept the prompt."
       : "Microphone error: " + e.error);
   recognition.start();
 }
